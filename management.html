@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Mess Portal - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 500px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09), 0 6px 10px rgba(0, 0, 0, 0.04);
+      padding: 35px;
+      text-align: center;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 25px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #2c3e50;
+      transition: all 0.3s ease;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(44, 62, 80, 0.25);
+    }
+
+    .login-form {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .login-form.active {
+      display: flex;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #34495e;
+      font-weight: 500;
+      font-size: 15px;
+      text-align: left;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #eef2f7;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #fafcfd;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+      background: white;
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aab7c5;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(44, 62, 80, 0.2);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 15px rgba(44, 62, 80, 0.3);
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: #7f8c8d;
+      font-size: 14px;
+      border-top: 1px solid #eef2f7;
+      padding-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Smart Mess Portal Login</h1>
+
+    <div class="tabs">
+      <div class="tab active" data-target="managementForm">Management</div>
+      <div class="tab" data-target="staffForm">Staff</div>
+    </div>
+
+    <!-- Management Login Form -->
+    <form id="managementForm" class="login-form active">
+      <div class="input-group">
+        <label for="manager-username">Manager ID / Email</label>
+        <input type="text" id="manager-username" class="input-field" placeholder="Enter your manager ID or email">
+      </div>
+      <div class="input-group">
+        <label for="manager-password">Password</label>
+        <div class="password-container">
+          <input type="password" id="manager-password" class="input-field" placeholder="Enter your password">
+          <span class="toggle-password"><i class="far fa-eye"></i></span>
+        </div>
+      </div>
+      <button type="submit" class="login-btn">Login as Manager</button>
+    </form>
+
+    <!-- Staff Login Form -->
+    <form id="staffForm" class="login-form">
+      <div class="input-group">
+        <label for="staff-username">Staff ID / Email</label>
+        <input type="text" id="staff-username" class="input-field" placeholder="Enter your staff ID or email">
+      </div>
+      <div class="input-group">
+        <label for="staff-password">Password</label>
+        <div class="password-container">
+          <input type="password" id="staff-password" class="input-field" placeholder="Enter your password">
+          <span class="toggle-password"><i class="far fa-eye"></i></span>
+        </div>
+      </div>
+      <button type="submit" class="login-btn">Login as Staff</button>
+    </form>
+
+    <div class="footer">
+      <p>© 2023 Smart Mess Portal | Restricted Access</p>
+    </div>
+  </div>
+
+  <script>
+    // Tab switcher
+    const tabs = document.querySelectorAll('.tab');
+    const forms = document.querySelectorAll('.login-form');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        forms.forEach(f => f.classList.remove('active'));
+
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+
+    // Toggle password visibility
+    document.querySelectorAll('.toggle-password').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const input = toggle.previousElementSibling;
+        const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+        input.setAttribute('type', type);
+        toggle.innerHTML = type === 'password'
+          ? '<i class="far fa-eye"></i>'
+          : '<i class="far fa-eye-slash"></i>';
+      });
+    });
+
+    // Management login redirect
+    document.getElementById('managementForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = "managementdash.html";
+    });
+
+    // Staff login redirect
+    document.getElementById('staffForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = "staffdash.html";
+    });
+  </script>
+</body>
+</html>

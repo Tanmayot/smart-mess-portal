@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Mess Portal - Management Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            color: #3498db;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notifications {
+            position: relative;
+            font-size: 20px;
+            color: #7f8c8d;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .logout-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 8px 15px;
+            border-radius: 8px;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 25px;
+            border: 3px solid #2c3e50;
+            box-shadow: 0 4px 10px rgba(44, 62, 80, 0.3);
+            background: #e6f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: #2c3e50;
+        }
+        
+        .profile-info h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .profile-info p {
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 25px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 22px;
+        }
+        
+        .menu-icon {
+            background: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+        }
+        
+        .payment-icon {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+        
+        .impact-icon {
+            background: rgba(241, 196, 15, 0.1);
+            color: #f1c40f;
+        }
+        
+        .export-icon {
+            background: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        /* Menu Form */
+        .menu-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            color: #34495e;
+        }
+        
+        .form-input {
+            padding: 12px 15px;
+            border: 2px solid #eef2f7;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #eef2f7;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Payment Overview */
+        .payment-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-stat {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .payment-stat.primary {
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .payment-stat.warning {
+            background: rgba(241, 196, 15, 0.1);
+        }
+        
+        .payment-stat.danger {
+            background: rgba(231, 76, 60, 0.1);
+        }
+        
+        .payment-stat.success {
+            background: rgba(46, 204, 113, 0.1);
+        }
+        
+        .payment-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .payment-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eef2f7;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .status-paid {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+        }
+        
+        .status-pending {
+            background: rgba(241, 196, 15, 0.1);
+            color: #f39c12;
+        }
+        
+        .status-overdue {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-remind {
+            background: rgba(52, 152, 219, 0.1);
+            color: #2980b9;
+        }
+        
+        .btn-remind:hover {
+            background: rgba(52, 152, 219, 0.2);
+        }
+        
+        /* Impact Stats */
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value-large {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .progress-container {
+            margin: 25px 0;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #f1f1f1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .progress {
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .progress-booked {
+            background: linear-gradient(to right, #2ecc71, #3498db);
+            width: 85%;
+        }
+        
+        .progress-wasted {
+            background: linear-gradient(to right, #e74c3c, #f39c12);
+            width: 15%;
+        }
+        
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .impact-note {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-top: 15px;
+            color: #7f8c8d;
+        }
+        
+        /* Export Section */
+        .export-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-export {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: #f8f9fa;
+            border: 1px solid #eef2f7;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-export:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-pic {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stat-item {
+                min-width: auto;
+            }
+            
+            .payment-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .export-options {
+                flex-direction: column;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span> sspmcoe Smart Mess Portal</span>
+            </div>
+            <div class="header-controls">
+                <div class="notifications">
+                    <i class="far fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+        
+        <!-- Profile Section -->
+        <section class="profile-section">
+            <div class="profile-pic">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="profile-info">
+                <h2>vedant gurav</h2>
+                <p><i class="fas fa-briefcase"></i> Mess Manager</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">1,250</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">₹ 1,85,420</div>
+                        <div class="stat-label">Monthly Revenue</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Payment Collection</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Set Today's Menu Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon menu-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="card-title">Set Today's Menu</h3>
+                </div>
+                <div class="card-content">
+                    <form class="menu-form">
+                        <div class="form-group">
+                            <label for="breakfast">Breakfast</label>
+                            <input type="text" id="breakfast" class="form-input" placeholder="E.g., Poha, Tea, Fruits">
+                        </div>
+                        <div class="form-group">
+                            <label for="lunch">Lunch</label>
+                            <input type="text" id="lunch" class="form-input" placeholder="E.g., Rice, Dal, Roti, Vegetable">
+                        </div>
+                        <div class="form-group">
+                            <label for="dinner">Dinner</label>
+                            <input type="text" id="dinner" class="form-input" placeholder="E.g., Paneer, Rice, Salad">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Today's Menu</button>
+                    </form>
+                    <div class="previous-menu">
+                        <h4 style="margin: 20px 0 10px; color: #7f8c8d;">Yesterday's Menu</h4>
+                        <p><strong>Breakfast:</strong> Sandwich, Milk, Fruits</p>
+                        <p><strong>Lunch:</strong> Rice, Rajma, Roti, Salad</p>
+                        <p><strong>Dinner:</strong> Pasta, Soup, Bread Rolls</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Overview Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="card-title">Payment Overview</h3>
+                </div>
+                <div class="card-content">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="current">Current Month</div>
+                        <div class="tab" data-tab="history">Payment History</div>
+                    </div>
+                    
+                    <!-- Current Month Tab -->
+                    <div class="tab-content active" id="current-tab">
+                        <div class="payment-stats">
+                            <div class="payment-stat primary">
+                                <div class="payment-value">₹ 1,85,420</div>
+                                <div class="payment-label">Total Revenue</div>
+                            </div>
+                            <div class="payment-stat success">
+                                <div class="payment-value">₹ 1,52,300</div>
+                                <div class="payment-label">Amount Collected</div>
+                            </div>
+                            <div class="payment-stat warning">
+                                <div class="payment-value">₹ 33,120</div>
+                                <div class="payment-label">Pending Payments</div>
+                            </div>
+                            <div class="payment-stat danger">
+                                <div class="payment-value">₹ 12,450</div>
+                                <div class="payment-label">Overdue Payments</div>
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin-bottom: 15px; color: #7f8c8d;">Pending Payments</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Amount</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CS202175</td>
+                                        <td>pratik sawantn</td>
+                                        <td>₹ 2,450</td>
+                                        <td>05 Oct 2023</td>
+                                        <td><span class="status status-pending">Pending</span></td>
+                                        <td>
+                                            <button class="action-btn btn-remind">Send Reminder</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>ME202143</td>
+                                        <td>prasad pednekar</td>
+                                        <td>₹ 2,350</td>
+                                        <td>05 Oct 2023</td>
+                                        <td><span class="status status-overdue">Overdue</span></td>
+                                        <td>
+                                            <button class="action-btn btn-remind">Send Reminder</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>EE202189</td>
+                                        <td>ashfak satvilkar</td>
+                                        <td>₹ 2,550</td>
+                                        <td>05 Oct 2023</td>
+                                        <td><span class="status status-pending">Pending</span></td>
+                                        <td>
+                                            <button class="action-btn btn-remind">Send Reminder</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>CE202112</td>
+                                        <td>kaustubh chavhan</td>
+                                        <td>₹ 2,400</td>
+                                        <td>05 Oct 2023</td>
+                                        <td><span class="status status-paid">Paid</span></td>
+                                        <td>
+                                            <button class="action-btn btn-remind" disabled>Sent</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- History Tab -->
+                    <div class="tab-content" id="history-tab">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Total Revenue</th>
+                                        <th>Collected</th>
+                                        <th>Pending</th>
+                                        <th>Overdue</th>
+                                        <th>Collection Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>September 2023</td>
+                                        <td>₹ 1,82,150</td>
+                                        <td>₹ 1,78,507</td>
+                                        <td>₹ 3,643</td>
+                                        <td>₹ 1,230</td>
+                                        <td>98%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>August 2023</td>
+                                        <td>₹ 1,80,420</td>
+                                        <td>₹ 1,75,210</td>
+                                        <td>₹ 5,210</td>
+                                        <td>₹ 2,540</td>
+                                        <td>97.1%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>July 2023</td>
+                                        <td>₹ 1,79,850</td>
+                                        <td>₹ 1,74,455</td>
+                                        <td>₹ 5,395</td>
+                                        <td>₹ 3,120</td>
+                                        <td>97%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>June 2023</td>
+                                        <td>₹ 1,78,300</td>
+                                        <td>₹ 1,73,300</td>
+                                        <td>₹ 5,000</td>
+                                        <td>₹ 2,800</td>
+                                        <td>97.2%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>May 2023</td>
+                                        <td>₹ 1,77,500</td>
+                                        <td>₹ 1,72,500</td>
+                                        <td>₹ 5,000</td>
+                                        <td>₹ 3,500</td>
+                                        <td>97.2%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Impact / Wastage Stats Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon impact-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="card-title">Impact / Wastage Stats</h3>
+                </div>
+                <div class="card-content">
+                    <div class="impact-stats">
+                        <div class="stat">
+                            <div class="stat-value-large">845</div>
+                            <div class="stat-label">Meals Booked</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value-large">900</div>
+                            <div class="stat-label">Meals Prepared</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value-large">55</div>
+                            <div class="stat-label">Meals Wasted</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <h4 style="margin-bottom: 10px; color: #7f8c8d;">Utilization Rate</h4>
+                        <div class="progress-bar">
+                            <div class="progress progress-booked"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>Booked: 845 (85%)</span>
+                            <span>Wasted: 55 (15%)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impact-note">
+                        <i class="fas fa-info-circle"></i> You've saved 120 meals from waste this week, reducing CO₂ emissions by approximately 85 kg.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Export Report Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon export-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3 class="card-title">Export Reports</h3>
+                </div>
+                <div class="card-content">
+                    <p>Generate and download reports for record keeping and analysis.</p>
+                    <div class="export-options">
+                        <button class="btn-export">
+                            <i class="fas fa-file-csv"></i> Export as CSV
+                        </button>
+                        <button class="btn-export">
+                            <i class="fas fa-file-pdf"></i> Export as PDF
+                        </button>
+                        <button class="btn-export">
+                            <i class="fas fa-chart-bar"></i> Generate Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Smart Mess Portal | Management Dashboard v2.1 | Last updated: Today, 10:45 AM</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab and content
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Menu form submission
+            const menuForm = document.querySelector('.menu-form');
+            
+            menuForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const breakfast = document.getElementById('breakfast').value;
+                const lunch = document.getElementById('lunch').value;
+                const dinner = document.getElementById('dinner').value;
+                
+                if (!breakfast || !lunch || !dinner) {
+                    alert('Please fill in all meal fields.');
+                    return;
+                }
+                
+                // In a real app, this would save to a database
+                alert('Menu saved successfully!\n\nBreakfast: ' + breakfast + 
+                      '\nLunch: ' + lunch + '\nDinner: ' + dinner);
+            });
+            
+            // Send reminder buttons
+            const remindButtons = document.querySelectorAll('.btn-remind');
+            
+            remindButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!this.disabled) {
+                        const row = this.closest('tr');
+                        const studentName = row.querySelector('td:nth-child(2)').textContent;
+                        
+                        this.textContent = 'Reminder Sent';
+                        this.disabled = true;
+                        
+                        alert(`Payment reminder sent to ${studentName}`);
+                    }
+                });
+            });
+            
+            // Export buttons
+            const exportButtons = document.querySelectorAll('.btn-export');
+            
+            exportButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const format = this.textContent.trim();
+                    alert('Generating report in ' + format + ' format...');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
